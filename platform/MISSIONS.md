@@ -27,3 +27,9 @@ Theorems: `Cycbp_proc_le_proc`, `Cycbp_chord_theorem`, `Cycbp_twostep`, `Cycbp_n
 ## $C_k$-process, even $k \ge 6$ (17 theorems)
 
 Theorems: `Cycbp_chord_theorem_even`, `Cycbp_chord_bip`, `Cycbp_orderk_le_even`, `Cycbp_maxRunTime_ge_half`, `Cycbp_exists_rE_le_runTime_even`, `Cycbp_maxRunTime_ge_even`, `Cycbp_proc_succ_eq_top_of_sides`, `Cycbp_adj_of_odd_path`, `Cycbp_k6_dist3`, `Cycbp_close_pairs_even`, `Cycbp_bounded_host_even`, `Cycbp_bip_host_even`, `Cycbp_short_oddWalk_even`, `Cycbp_nonbip_host_even`, `Cycbp_upper_even_all`, `Cycbp_main_even`, `Cycbp_main_even_logb`.
+
+## $C_4$-process (15 theorems)
+
+Definitions used: `Def_Cycbp_Basic`, `Def_Cycbp_PathFn`, `Def_FMS1_Even_RE`, `Def_FMS1_Even_Upper_NonBip_Fold` (all from the list of *Slow graph bootstrap percolation I*).
+
+Theorems: `Cycbp_adj_of_odd_path_four`, `Cycbp_exists_odd_walk_of_proc_adj`, `Cycbp_k41_four`, `Cycbp_exists_foldWalk_of_odd_walk`, `Cycbp_adj_of_oddWalk_four`, `Cycbp_bip_host_four`, `Cycbp_runTime_four_le_card`, `Cycbp_nonbip_four_top`, `Cycbp_runTime_le_one_of_card_four`, `Cycbp_upper_four`, `Cycbp_lower_four`, `Cycbp_maxRunTime_four_four`, `Cycbp_main_four`, `Cycbp_main_four_clog`, `Cycbp_main_four_logb`.
