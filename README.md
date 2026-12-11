@@ -43,3 +43,9 @@ lake build Definitions Theorems Solutions   # the platform files
 
 The Lean code in all four folders was written by AI agents (Claude models) under the direction of
 the repository owner.
+
+## Licence
+
+The Lean code in this repository is released under the Apache License 2.0 (see `LICENSE`), the same
+licence as Lean and Mathlib. You may use, modify and redistribute it freely, including commercially.
+The licence covers the Lean code only, not the papers and preprints listed above.
