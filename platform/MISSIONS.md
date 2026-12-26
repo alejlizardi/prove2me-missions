@@ -33,3 +33,9 @@ Theorems: `Cycbp_chord_theorem_even`, `Cycbp_chord_bip`, `Cycbp_orderk_le_even`,
 Definitions used: `Def_Cycbp_Basic`, `Def_Cycbp_PathFn`, `Def_FMS1_Even_RE`, `Def_FMS1_Even_Upper_NonBip_Fold` (all from the list of *Slow graph bootstrap percolation I*).
 
 Theorems: `Cycbp_adj_of_odd_path_four`, `Cycbp_exists_odd_walk_of_proc_adj`, `Cycbp_k41_four`, `Cycbp_exists_foldWalk_of_odd_walk`, `Cycbp_adj_of_oddWalk_four`, `Cycbp_bip_host_four`, `Cycbp_runTime_four_le_card`, `Cycbp_nonbip_four_top`, `Cycbp_runTime_le_one_of_card_four`, `Cycbp_upper_four`, `Cycbp_lower_four`, `Cycbp_maxRunTime_four_four`, `Cycbp_main_four`, `Cycbp_main_four_clog`, `Cycbp_main_four_logb`.
+
+## Properly coloured paths, $k \ge 3$ Hamiltonian paths (13 theorems)
+
+Definitions: `Def_RhoMinK_Basic`, `Def_RhoMinK_Block`, `Def_RhoMinK_Door`. The proof of the floor also uses `Def_RhoMin_Defs` and the theorem `RhoMin_lower_bound` from *Longest properly coloured path*.
+
+Theorems: `RhoMinK_series_bounds`, `RhoMinK_subst_door_bounds`, `RhoMinK_subst_nest_bounds`, `RhoMinK_phi_inner_slot`, `RhoMinK_G3_phi`, `RhoMinK_phi_isDoor`, `RhoMinK_doorK_isDoor`, `RhoMinK_inT_bounds`, `RhoMinK_rhoMinK_le_of_rhoLe`, `RhoMinK_rhoMinK_mul_le_of_pow_lt`, `RhoMinK_add_one_le_two_pow_rhoMinK`, `RhoMinK_clog_le_rhoMinK`, `RhoMinK_rhoMinK_le_logb`.

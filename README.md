@@ -1,6 +1,6 @@
-# Lean sources of five Prove2Me missions
+# Lean sources of six Prove2Me missions
 
-Lean 4 proofs behind five missions on [Prove2Me](https://prove2.me), in one Lake project
+Lean 4 proofs behind six missions on [Prove2Me](https://prove2.me), in one Lake project
 (Lean `v4.33.1`, Mathlib `0df444a`). The libraries use no `sorry` and no axioms beyond
 `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -11,9 +11,10 @@ Lean 4 proofs behind five missions on [Prove2Me](https://prove2.me), in one Lake
 | `fms1/FMS1/Cycbp/` | The maximum running time of the `C_k`-bootstrap process for odd `k`, for every `n` | `Cycbp.main_logb`: `M(n) = max((k+1)/2, ⌈log_{k-1}(n + k² − 4k + 2)⌉)` for odd `k ≥ 5`, `n ≥ k` | 25 files, 6,100 lines (part of `fms1/`) |
 | `ck-even/` | The maximum running time of the `C_k`-bootstrap process for even `k ≥ 6`, for every `n` | `Cycbp.main_even_logb`: `M(n) = max(k/2 + 1, ⌈log_{k-1}(2n + k² − 5k)⌉)` for even `k ≥ 6`, `n ≥ k` | 19 files, 5,100 lines |
 | `ck-even/CycbpEven/Four/` | The maximum running time of the `C_4`-bootstrap process, for every `n` | `Cycbp.main_four_logb`: `M(n) = ⌈log₃(2n − 4)⌉` for `k = 4`, `n ≥ 5`; `Cycbp.maxRunTime_four_four`: `M(4) = 1` | 7 files, 870 lines |
+| `rhomin-k/` | Properly coloured paths in the union of `k` Hamiltonian paths: `ρ_min^(k)(n) = Θ(log n)` for every `k ≥ 3` | `RhoMinK.rhoMinK_le_logb`: `ρ_min^(k)(n) ≤ (12·2^k − 4) log₂ n` for `k ≥ 3`, `n ≥ 2`; `RhoMinK.clog_le_rhoMinK`: `⌈log₂(n+1)⌉ ≤ ρ_min^(k)(n)` for `k ≥ 2`, `n ≥ 1` | 25 files, 7,300 lines |
 
-`platform/` holds the files exactly as they are on Prove2Me: 32 definition files, 236 theorem
-statements and 236 proofs. [`platform/MISSIONS.md`](platform/MISSIONS.md) lists which belong to
+`platform/` holds the files exactly as they are on Prove2Me: 35 definition files, 249 theorem
+statements and 249 proofs. [`platform/MISSIONS.md`](platform/MISSIONS.md) lists which belong to
 which mission. The statement files end in `sorry` by design; each proof file proves the statement
 of the same name.
 
@@ -24,6 +25,10 @@ of the same name.
 - The case `k = 4` lives inside `ck-even/` and imports both `fms1/` and three files of the even case.
 - The odd case lives inside `fms1/` because the proof of the Fabian–Morris–Szabó theorem uses it.
 - `rhomin/` is independent of the others.
+- `rhomin-k/` imports `rhomin/` (the floor is proved from the two-colour theorem). It is its own Lake
+  package inside this repository, so that its module names stay separate from the main project.
+  Besides the mission's theorems (`RhoMinK/Mission.lean`) it holds further proved results that are not
+  on Prove2Me: the Through Lemma, a bound `n − ⌊(n−1)/(3k−1)⌋ + 2`, and an earlier `18 log₂² n` bound for `k = 3`.
 
 ## Building
 
@@ -31,11 +36,15 @@ of the same name.
 lake exe cache get
 lake build                                  # the three libraries
 lake build Definitions Theorems Solutions   # the platform files
+cd rhomin-k && lake build                   # the k-colour library (after the build above)
 ```
 
 ## Where the mathematics comes from
 
 - `rhomin/`: A. J. Lizardi, preprint, <https://github.com/alejlizardi/union-two-hamiltonian-paths-log-n>.
+- `rhomin-k/`: no paper. The statements and the natural-language proof were produced by AI agents
+  (Claude models) in November–December 2026 and formalized directly; no mathematician has refereed
+  the natural-language proof. The Lean proof is the check.
 - `fms1/`: D. Fabian, P. Morris, T. Szabó, *Slow graph bootstrap percolation I: Cycles*,
   Innovations in Graph Theory 3 (2026), 89–126.
 - Odd `k`: A. J. Lizardi, preprint, <https://github.com/alejlizardi/ck-bootstrap-running-time>.
