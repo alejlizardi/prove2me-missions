@@ -1,6 +1,6 @@
-# Lean sources of six Prove2Me missions
+# Lean sources of seven Prove2Me missions
 
-Lean 4 proofs behind six missions on [Prove2Me](https://prove2.me), in one Lake project
+Lean 4 proofs behind seven missions on [Prove2Me](https://prove2.me), in one Lake project
 (Lean `v4.33.1`, Mathlib `0df444a`). The libraries use no `sorry` and no axioms beyond
 `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -12,9 +12,10 @@ Lean 4 proofs behind six missions on [Prove2Me](https://prove2.me), in one Lake 
 | `ck-even/` | The maximum running time of the `C_k`-bootstrap process for even `k ≥ 6`, for every `n` | `Cycbp.main_even_logb`: `M(n) = max(k/2 + 1, ⌈log_{k-1}(2n + k² − 5k)⌉)` for even `k ≥ 6`, `n ≥ k` | 19 files, 5,100 lines |
 | `ck-even/CycbpEven/Four/` | The maximum running time of the `C_4`-bootstrap process, for every `n` | `Cycbp.main_four_logb`: `M(n) = ⌈log₃(2n − 4)⌉` for `k = 4`, `n ≥ 5`; `Cycbp.maxRunTime_four_four`: `M(4) = 1` | 7 files, 870 lines |
 | `rhomin-k/` | Properly coloured paths in the union of `k` Hamiltonian paths: `ρ_min^(k)(n) = Θ(log n)` for every `k ≥ 3` | `RhoMinK.rhoMinK_le_logb`: `ρ_min^(k)(n) ≤ (12·2^k − 4) log₂ n` for `k ≥ 3`, `n ≥ 2`; `RhoMinK.clog_le_rhoMinK`: `⌈log₂(n+1)⌉ ≤ ρ_min^(k)(n)` for `k ≥ 2`, `n ≥ 1` | 25 files, 7,300 lines |
+| `kmeans-line/` | The k-means method on a line stops after polynomially many steps | `KMeansLine.thm_main`: every run of Lloyd's method on `n` points of a line with `k` clusters has at most `1 + 2(k−1)·⌊k/2⌋·⌊(n−k+2)²/4⌋` steps, for `n ≥ k ≥ 2` | 21 files, 1,900 lines |
 
-`platform/` holds the files exactly as they are on Prove2Me: 35 definition files, 249 theorem
-statements and 249 proofs. [`platform/MISSIONS.md`](platform/MISSIONS.md) lists which belong to
+`platform/` holds the files exactly as they are on Prove2Me: 43 definition files, 258 theorem
+statements and 258 proofs. [`platform/MISSIONS.md`](platform/MISSIONS.md) lists which belong to
 which mission. The statement files end in `sorry` by design; each proof file proves the statement
 of the same name.
 
@@ -24,7 +25,7 @@ of the same name.
   lower-bound construction.
 - The case `k = 4` lives inside `ck-even/` and imports both `fms1/` and three files of the even case.
 - The odd case lives inside `fms1/` because the proof of the Fabian–Morris–Szabó theorem uses it.
-- `rhomin/` is independent of the others.
+- `rhomin/` and `kmeans-line/` are independent of the others.
 - `rhomin-k/` imports `rhomin/` (the floor is proved from the two-colour theorem). It is its own Lake
   package inside this repository, so that its module names stay separate from the main project.
   Besides the mission's theorems (`RhoMinK/Mission.lean`) it holds further proved results that are not
@@ -34,7 +35,7 @@ of the same name.
 
 ```
 lake exe cache get
-lake build                                  # the three libraries
+lake build                                  # the four libraries
 lake build Definitions Theorems Solutions   # the platform files
 cd rhomin-k && lake build                   # the k-colour library (after the build above)
 ```
@@ -53,6 +54,9 @@ cd rhomin-k && lake build                   # the k-colour library (after the bu
   refereed, and the Lean proof is the only verification it has had.
 - `k = 4`: likewise no paper; produced and formalized the same way in December 2026. The formalization
   corrected one statement of the natural-language proof (a missing parity hypothesis).
+- `kmeans-line/`: no paper. The natural-language proof is [`kmeans-line/PROOF.md`](kmeans-line/PROOF.md), written by
+  AI agents (Claude models) in December 2026 and formalized directly; no mathematician has refereed it. The
+  Lean proof is the check. A model of another family (GPT-6) compared the Lean statements with it.
 
 The Lean code in all folders was written by AI agents (Claude models) under the direction of
 the repository owner.

@@ -39,3 +39,9 @@ Theorems: `Cycbp_adj_of_odd_path_four`, `Cycbp_exists_odd_walk_of_proc_adj`, `Cy
 Definitions: `Def_RhoMinK_Basic`, `Def_RhoMinK_Block`, `Def_RhoMinK_Door`. The proof of the floor also uses `Def_RhoMin_Defs` and the theorem `RhoMin_lower_bound` from *Longest properly coloured path*.
 
 Theorems: `RhoMinK_series_bounds`, `RhoMinK_subst_door_bounds`, `RhoMinK_subst_nest_bounds`, `RhoMinK_phi_inner_slot`, `RhoMinK_G3_phi`, `RhoMinK_phi_isDoor`, `RhoMinK_doorK_isDoor`, `RhoMinK_inT_bounds`, `RhoMinK_rhoMinK_le_of_rhoLe`, `RhoMinK_rhoMinK_mul_le_of_pow_lt`, `RhoMinK_add_one_le_two_pow_rhoMinK`, `RhoMinK_clog_le_rhoMinK`, `RhoMinK_rhoMinK_le_logb`.
+
+## $k$-means on a line (9 theorems)
+
+Definitions: `Def_KMeansLine_Barrier`, `Def_KMeansLine_Changes`, `Def_KMeansLine_Crossing`, `Def_KMeansLine_Mean`, `Def_KMeansLine_Run`, `Def_KMeansLine_State`, `Def_KMeansLine_Step`, `Def_KMeansLine_V`.
+
+Theorems: `KMeansLine_lem_1`, `KMeansLine_lem_2`, `KMeansLine_lem_3`, `KMeansLine_lem_S`, `KMeansLine_lem_W`, `KMeansLine_lem_step`, `KMeansLine_thm_count`, `KMeansLine_thm_k2`, `KMeansLine_thm_main`.

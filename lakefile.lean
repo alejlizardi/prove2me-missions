@@ -18,6 +18,9 @@ lean_lib «FMS1» where
 @[default_target]
 lean_lib «CycbpEven» where
   srcDir := "ck-even"
+@[default_target]
+lean_lib «KMeansLine» where
+  srcDir := "kmeans-line"
 
 -- The files as they are on Prove2Me (`lake build Definitions Theorems Solutions`).
 lean_lib «Definitions» where
