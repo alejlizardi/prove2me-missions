@@ -45,3 +45,9 @@ Theorems: `RhoMinK_series_bounds`, `RhoMinK_subst_door_bounds`, `RhoMinK_subst_n
 Definitions: `Def_KMeansLine_Barrier`, `Def_KMeansLine_Changes`, `Def_KMeansLine_Crossing`, `Def_KMeansLine_Mean`, `Def_KMeansLine_Run`, `Def_KMeansLine_State`, `Def_KMeansLine_Step`, `Def_KMeansLine_V`.
 
 Theorems: `KMeansLine_lem_1`, `KMeansLine_lem_2`, `KMeansLine_lem_3`, `KMeansLine_lem_S`, `KMeansLine_lem_W`, `KMeansLine_lem_step`, `KMeansLine_thm_count`, `KMeansLine_thm_k2`, `KMeansLine_thm_main`.
+
+## Dijkstra's three-state ring (8 theorems)
+
+Definitions: `Def_DijkstraThree_Conj`, `Def_DijkstraThree_Exact`, `Def_DijkstraThree_Legit`, `Def_DijkstraThree_Ring`, `Def_DijkstraThree_Run`, `Def_DijkstraThree_Worst`.
+
+Theorems: `DijkstraThree_Up_up_small_pot`, `DijkstraThree_Up_up_small_tab`, `DijkstraThree_thm_conj_false`, `DijkstraThree_thm_exact`, `DijkstraThree_thm_lower`, `DijkstraThree_thm_run25`, `DijkstraThree_thm_upper_large`, `DijkstraThree_thm_upper_small`.

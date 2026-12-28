@@ -21,6 +21,9 @@ lean_lib «CycbpEven» where
 @[default_target]
 lean_lib «KMeansLine» where
   srcDir := "kmeans-line"
+@[default_target]
+lean_lib «DijkstraThree» where
+  srcDir := "dijkstra-three-state"
 
 -- The files as they are on Prove2Me (`lake build Definitions Theorems Solutions`).
 lean_lib «Definitions» where

@@ -1,6 +1,6 @@
-# Lean sources of seven Prove2Me missions
+# Lean sources of eight Prove2Me missions
 
-Lean 4 proofs behind seven missions on [Prove2Me](https://prove2.me), in one Lake project
+Lean 4 proofs behind eight missions on [Prove2Me](https://prove2.me), in one Lake project
 (Lean `v4.33.1`, Mathlib `0df444a`). The libraries use no `sorry` and no axioms beyond
 `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -13,9 +13,10 @@ Lean 4 proofs behind seven missions on [Prove2Me](https://prove2.me), in one Lak
 | `ck-even/CycbpEven/Four/` | The maximum running time of the `C_4`-bootstrap process, for every `n` | `Cycbp.main_four_logb`: `M(n) = ⌈log₃(2n − 4)⌉` for `k = 4`, `n ≥ 5`; `Cycbp.maxRunTime_four_four`: `M(4) = 1` | 7 files, 870 lines |
 | `rhomin-k/` | Properly coloured paths in the union of `k` Hamiltonian paths: `ρ_min^(k)(n) = Θ(log n)` for every `k ≥ 3` | `RhoMinK.rhoMinK_le_logb`: `ρ_min^(k)(n) ≤ (12·2^k − 4) log₂ n` for `k ≥ 3`, `n ≥ 2`; `RhoMinK.clog_le_rhoMinK`: `⌈log₂(n+1)⌉ ≤ ρ_min^(k)(n)` for `k ≥ 2`, `n ≥ 1` | 25 files, 7,300 lines |
 | `kmeans-line/` | The k-means method on a line stops after polynomially many steps | `KMeansLine.thm_main`: every run of Lloyd's method on `n` points of a line with `k` clusters has at most `1 + 2(k−1)·⌊k/2⌋·⌊(n−k+2)²/4⌋` steps, for `n ≥ k ≥ 2` | 21 files, 1,900 lines |
+| `dijkstra-three-state/` | The exact worst case of Dijkstra's three-state self-stabilizing ring | `DijkstraThree.thm_exact`: for every `n ≥ 9` the worst-case number of steps is `T(n) = max (11n² − 27n − 8 + a(2n + 17 − 21a))/6` over integers `a ≥ 0` with `3a + 2 ≤ n` and `2a ≡ n − 1 (mod 3)`; `DijkstraThree.thm_conj_false`: the formula conjectured in 2009 fails at `n = 25` | 101 files, 6,300 lines |
 
-`platform/` holds the files exactly as they are on Prove2Me: 43 definition files, 258 theorem
-statements and 258 proofs. [`platform/MISSIONS.md`](platform/MISSIONS.md) lists which belong to
+`platform/` holds the files exactly as they are on Prove2Me: 49 definition files, 266 theorem
+statements and 266 proofs. [`platform/MISSIONS.md`](platform/MISSIONS.md) lists which belong to
 which mission. The statement files end in `sorry` by design; each proof file proves the statement
 of the same name.
 
@@ -25,7 +26,7 @@ of the same name.
   lower-bound construction.
 - The case `k = 4` lives inside `ck-even/` and imports both `fms1/` and three files of the even case.
 - The odd case lives inside `fms1/` because the proof of the Fabian–Morris–Szabó theorem uses it.
-- `rhomin/` and `kmeans-line/` are independent of the others.
+- `rhomin/`, `kmeans-line/` and `dijkstra-three-state/` are independent of the others.
 - `rhomin-k/` imports `rhomin/` (the floor is proved from the two-colour theorem). It is its own Lake
   package inside this repository, so that its module names stay separate from the main project.
   Besides the mission's theorems (`RhoMinK/Mission.lean`) it holds further proved results that are not
@@ -35,7 +36,7 @@ of the same name.
 
 ```
 lake exe cache get
-lake build                                  # the four libraries
+lake build                                  # the five libraries
 lake build Definitions Theorems Solutions   # the platform files
 cd rhomin-k && lake build                   # the k-colour library (after the build above)
 ```
@@ -57,6 +58,12 @@ cd rhomin-k && lake build                   # the k-colour library (after the bu
 - `kmeans-line/`: no paper. The natural-language proof is [`kmeans-line/PROOF.md`](kmeans-line/PROOF.md), written by
   AI agents (Claude models) in December 2026 and formalized directly; no mathematician has refereed it. The
   Lean proof is the check. A model of another family (GPT-6) compared the Lean statements with it.
+- `dijkstra-three-state/`: no paper. The natural-language proof is [`dijkstra-three-state/PROOF.md`](dijkstra-three-state/PROOF.md),
+  written by AI agents (Claude models) in December 2026 and formalized directly; no mathematician has refereed it. The Lean
+  proof is the check. It closes one gap in the text and proves `9 ≤ n ≤ 70` in a different way; see
+  [`PROOF_NOTES.md`](dijkstra-three-state/PROOF_NOTES.md). GPT-6 compared the Lean statements with the text, except for two
+  supporting theorems added later (`up_small_pot` and `up_small_tab`). The refuted conjecture is from M. Kimoto, T. Tsuchiya, T. Kikuno,
+  IEICE Trans. Inf. Syst. E92-D (2009), 1570–1573, [doi:10.1587/transinf.E92.D.1570](https://doi.org/10.1587/transinf.E92.D.1570).
 
 The Lean code in all folders was written by AI agents (Claude models) under the direction of
 the repository owner.
