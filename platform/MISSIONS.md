@@ -51,3 +51,9 @@ Theorems: `KMeansLine_lem_1`, `KMeansLine_lem_2`, `KMeansLine_lem_3`, `KMeansLin
 Definitions: `Def_DijkstraThree_Conj`, `Def_DijkstraThree_Exact`, `Def_DijkstraThree_Legit`, `Def_DijkstraThree_Ring`, `Def_DijkstraThree_Run`, `Def_DijkstraThree_Worst`.
 
 Theorems: `DijkstraThree_Up_up_small_pot`, `DijkstraThree_Up_up_small_tab`, `DijkstraThree_thm_conj_false`, `DijkstraThree_thm_exact`, `DijkstraThree_thm_lower`, `DijkstraThree_thm_run25`, `DijkstraThree_thm_upper_large`, `DijkstraThree_thm_upper_small`.
+
+## Tree bootstrap percolation: every caterpillar on t vertices stops within t − 1 rounds when n ≥ 2t (4 theorems)
+
+Definitions: `Def_EveryCaterpillar_Caterpillar`, `Def_EveryCaterpillar_Conj1`, `Def_EveryCaterpillar_S12`. The proofs also use `Def_Cycbp_Basic`, `Def_Cycbp_PathFn`, `Def_FMS1_HProcess`, `Def_FMS1_MaxRunningTime`, `Def_FMS1_RunningTime`, `Thm_FMS1_StepBridge_copyCount_lt_iff` from earlier missions.
+
+Theorems: `EveryCaterpillar_cor_caterpillar`, `EveryCaterpillar_lem_s12`, `EveryCaterpillar_lem_star`, `EveryCaterpillar_thm_main`.

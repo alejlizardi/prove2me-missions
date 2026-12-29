@@ -1,6 +1,6 @@
-# Lean sources of eight Prove2Me missions
+# Lean sources of nine Prove2Me missions
 
-Lean 4 proofs behind eight missions on [Prove2Me](https://prove2.me), in one Lake project
+Lean 4 proofs behind nine missions on [Prove2Me](https://prove2.me), in one Lake project
 (Lean `v4.33.1`, Mathlib `0df444a`). The libraries use no `sorry` and no axioms beyond
 `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -14,9 +14,10 @@ Lean 4 proofs behind eight missions on [Prove2Me](https://prove2.me), in one Lak
 | `rhomin-k/` | Properly coloured paths in the union of `k` Hamiltonian paths: `ρ_min^(k)(n) = Θ(log n)` for every `k ≥ 3` | `RhoMinK.rhoMinK_le_logb`: `ρ_min^(k)(n) ≤ (12·2^k − 4) log₂ n` for `k ≥ 3`, `n ≥ 2`; `RhoMinK.clog_le_rhoMinK`: `⌈log₂(n+1)⌉ ≤ ρ_min^(k)(n)` for `k ≥ 2`, `n ≥ 1` | 25 files, 7,300 lines |
 | `kmeans-line/` | The k-means method on a line stops after polynomially many steps | `KMeansLine.thm_main`: every run of Lloyd's method on `n` points of a line with `k` clusters has at most `1 + 2(k−1)·⌊k/2⌋·⌊(n−k+2)²/4⌋` steps, for `n ≥ k ≥ 2` | 21 files, 1,900 lines |
 | `dijkstra-three-state/` | The exact worst case of Dijkstra's three-state self-stabilizing ring | `DijkstraThree.thm_exact`: for every `n ≥ 9` the worst-case number of steps is `T(n) = max (11n² − 27n − 8 + a(2n + 17 − 21a))/6` over integers `a ≥ 0` with `3a + 2 ≤ n` and `2a ≡ n − 1 (mod 3)`; `DijkstraThree.thm_conj_false`: the formula conjectured in 2009 fails at `n = 25` | 101 files, 6,300 lines |
+| `every-caterpillar/` | Tree bootstrap percolation: every caterpillar on `t` vertices stops within `t − 1` rounds when `n ≥ 2t` | `EveryCaterpillar.thm_main`: `M_T(n) ≤ t − 1` for every caterpillar `T` on `t` vertices (stars included) and every `n ≥ 2t`; `M_{S(1,2)}(n) ≤ 3` for every `n ≥ 7`, where `S(1,2)` is the double star with 1 and 2 leaves, and a single copy of `S(1,2)` with `n − 5` isolated vertices is complete after 2 rounds | 53 files, 5,500 lines |
 
-`platform/` holds the files exactly as they are on Prove2Me: 49 definition files, 266 theorem
-statements and 266 proofs. [`platform/MISSIONS.md`](platform/MISSIONS.md) lists which belong to
+`platform/` holds the files exactly as they are on Prove2Me: 52 definition files, 270 theorem
+statements and 270 proofs. [`platform/MISSIONS.md`](platform/MISSIONS.md) lists which belong to
 which mission. The statement files end in `sorry` by design; each proof file proves the statement
 of the same name.
 
@@ -31,12 +32,13 @@ of the same name.
   package inside this repository, so that its module names stay separate from the main project.
   Besides the mission's theorems (`RhoMinK/Mission.lean`) it holds further proved results that are not
   on Prove2Me: the Through Lemma, a bound `n − ⌊(n−1)/(3k−1)⌋ + 2`, and an earlier `18 log₂² n` bound for `k = 3`.
+- `every-caterpillar/` imports `fms1/`: it reuses the definitions of the process and its running time, and the criterion for when a new edge creates a copy.
 
 ## Building
 
 ```
 lake exe cache get
-lake build                                  # the five libraries
+lake build                                  # the six libraries
 lake build Definitions Theorems Solutions   # the platform files
 cd rhomin-k && lake build                   # the k-colour library (after the build above)
 ```
@@ -64,6 +66,7 @@ cd rhomin-k && lake build                   # the k-colour library (after the bu
   [`PROOF_NOTES.md`](dijkstra-three-state/PROOF_NOTES.md). GPT-6 compared the Lean statements with the text, except for two
   supporting theorems added later (`up_small_pot` and `up_small_tab`). The refuted conjecture is from M. Kimoto, T. Tsuchiya, T. Kikuno,
   IEICE Trans. Inf. Syst. E92-D (2009), 1570–1573, [doi:10.1587/transinf.E92.D.1570](https://doi.org/10.1587/transinf.E92.D.1570).
+- `every-caterpillar/`: no paper. The natural-language proof is [`every-caterpillar/PROOF.md`](every-caterpillar/PROOF.md), written by AI agents (Claude models) in December 2026; it has not been refereed. The Lean proof is the check. An earlier written argument assumed several other results for the caterpillar bound; this proof is a different one and assumes none. The bound for stars is Lemma 3.1 of D. Fabian, P. Morris, T. Szabó, [arXiv:2311.18786](https://arxiv.org/abs/2311.18786); their Conjecture 8.3, the same bound for all trees, is reported false for `t ≥ 11532` by L. V. H. Le ([Zenodo](https://zenodo.org/records/25184353)), and R. Huang ([Zenodo](https://zenodo.org/records/25319655)) reports trees with maximum running time of order `t²` for all large `t`; neither has been checked here. Related: R. Vasquez, [arXiv:2609.01851](https://arxiv.org/abs/2609.01851), Theorem 9 (double stars from a single copy), and the upper bounds for forests and trees in the same work of Huang.
 
 The Lean code in all folders was written by AI agents (Claude models) under the direction of
 the repository owner.

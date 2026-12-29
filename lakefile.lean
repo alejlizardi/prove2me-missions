@@ -24,6 +24,9 @@ lean_lib «KMeansLine» where
 @[default_target]
 lean_lib «DijkstraThree» where
   srcDir := "dijkstra-three-state"
+@[default_target]
+lean_lib «EveryCaterpillar» where
+  srcDir := "every-caterpillar"
 
 -- The files as they are on Prove2Me (`lake build Definitions Theorems Solutions`).
 lean_lib «Definitions» where
