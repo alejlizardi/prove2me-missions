@@ -63,3 +63,9 @@ Theorems: `EveryCaterpillar_cor_caterpillar`, `EveryCaterpillar_lem_s12`, `Every
 Definitions: `Def_PerryRainbow_Basic`, `Def_PerryRainbow_Tower`, `Def_RainbowExample_C0`, `Def_RainbowExample_TowerWalk`.
 
 Theorems: `RainbowExample_lem_nowalk`, `RainbowExample_thm_eighteen`, `RainbowExample_thm_main`, `RainbowExample_thm_towers`.
+
+## Directed Hamiltonian cycles in Cayley digraphs of nilpotent groups whose primes exceed their number (13 theorems)
+
+Definitions: `Def_NilpotentDirectedCycles_Cayley`, `Def_NilpotentDirectedCycles_FrattiniQuot`, `Def_NilpotentDirectedCycles_Gamma`, `Def_NilpotentDirectedCycles_HamCycle`, `Def_NilpotentDirectedCycles_Layered`, `Def_NilpotentDirectedCycles_Lift`, `Def_NilpotentDirectedCycles_Reserved`, `Def_NilpotentDirectedCycles_Rich`.
+
+Theorems: `NilpotentDirectedCycles_cor_7`, `NilpotentDirectedCycles_lem_1`, `NilpotentDirectedCycles_lem_2`, `NilpotentDirectedCycles_lem_P`, `NilpotentDirectedCycles_lem_conn`, `NilpotentDirectedCycles_lem_copies`, `NilpotentDirectedCycles_lem_coset`, `NilpotentDirectedCycles_lem_differences`, `NilpotentDirectedCycles_lem_pgroup`, `NilpotentDirectedCycles_lem_singleton`, `NilpotentDirectedCycles_prop_6`, `NilpotentDirectedCycles_thm_5`, `NilpotentDirectedCycles_thm_main`.
