@@ -1,6 +1,6 @@
-# Lean sources of nine Prove2Me missions
+# Lean sources of ten Prove2Me missions
 
-Lean 4 proofs behind nine missions on [Prove2Me](https://prove2.me), in one Lake project
+Lean 4 proofs behind ten missions on [Prove2Me](https://prove2.me), in one Lake project
 (Lean `v4.33.1`, Mathlib `0df444a`). The libraries use no `sorry` and no axioms beyond
 `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -15,9 +15,10 @@ Lean 4 proofs behind nine missions on [Prove2Me](https://prove2.me), in one Lake
 | `kmeans-line/` | The k-means method on a line stops after polynomially many steps | `KMeansLine.thm_main`: every run of Lloyd's method on `n` points of a line with `k` clusters has at most `1 + 2(k−1)·⌊k/2⌋·⌊(n−k+2)²/4⌋` steps, for `n ≥ k ≥ 2` | 21 files, 1,900 lines |
 | `dijkstra-three-state/` | The exact worst case of Dijkstra's three-state self-stabilizing ring | `DijkstraThree.thm_exact`: for every `n ≥ 9` the worst-case number of steps is `T(n) = max (11n² − 27n − 8 + a(2n + 17 − 21a))/6` over integers `a ≥ 0` with `3a + 2 ≤ n` and `2a ≡ n − 1 (mod 3)`; `DijkstraThree.thm_conj_false`: the formula conjectured in 2009 fails at `n = 25` | 101 files, 6,300 lines |
 | `every-caterpillar/` | Tree bootstrap percolation: every caterpillar on `t` vertices stops within `t − 1` rounds when `n ≥ 2t` | `EveryCaterpillar.thm_main`: `M_T(n) ≤ t − 1` for every caterpillar `T` on `t` vertices (stars included) and every `n ≥ 2t`; `M_{S(1,2)}(n) ≤ 3` for every `n ≥ 7`, where `S(1,2)` is the double star with 1 and 2 leaves, and a single copy of `S(1,2)` with `n − 5` isolated vertices is complete after 2 rounds | 53 files, 5,500 lines |
+| `rainbow-example/` | Explicit properly edge-coloured graphs without a rainbow cycle that improve the lower bound for limsup f(n)/(n log2 n) from 3/(2 log2 6) = 0.5802... (2007) to 1/log2 3 = 0.6309..., where f(n) is the largest number of edges. | `RainbowExample.thm_main`: for every $j\ge1$, $f(2\cdot3^j)\ge(2j+1)3^j$, and the explicit graph $G_j$ is simple, $(2j+1)$-regular and properly coloured without a rainbow cycle; $\limsup f(n)/(n\log_2 n)\ge1/\log_2 3$, where $0.6309\le1/\log_2 3<0.6310$, along $n=2\cdot3^j$ and over all $n$; and $f(18)\ge45>c_0\cdot18\cdot\log_2 18$ with $c_0=3/(2\log_2 6)$. | 15 files, 920 lines |
 
-`platform/` holds the files exactly as they are on Prove2Me: 52 definition files, 270 theorem
-statements and 270 proofs. [`platform/MISSIONS.md`](platform/MISSIONS.md) lists which belong to
+`platform/` holds the files exactly as they are on Prove2Me: 56 definition files, 274 theorem
+statements and 274 proofs. [`platform/MISSIONS.md`](platform/MISSIONS.md) lists which belong to
 which mission. The statement files end in `sorry` by design; each proof file proves the statement
 of the same name.
 
@@ -33,6 +34,7 @@ of the same name.
   Besides the mission's theorems (`RhoMinK/Mission.lean`) it holds further proved results that are not
   on Prove2Me: the Through Lemma, a bound `n − ⌊(n−1)/(3k−1)⌋ + 2`, and an earlier `18 log₂² n` bound for `k = 3`.
 - `every-caterpillar/` imports `fms1/`: it reuses the definitions of the process and its running time, and the criterion for when a new edge creates a copy.
+- `rainbow-example/` is independent of the others.
 
 ## Building
 
@@ -41,6 +43,7 @@ lake exe cache get
 lake build                                  # the six libraries
 lake build Definitions Theorems Solutions   # the platform files
 cd rhomin-k && lake build                   # the k-colour library (after the build above)
+cd rainbow-example && lake build            # likewise a package of its own
 ```
 
 ## Where the mathematics comes from
@@ -67,6 +70,7 @@ cd rhomin-k && lake build                   # the k-colour library (after the bu
   supporting theorems added later (`up_small_pot` and `up_small_tab`). The refuted conjecture is from M. Kimoto, T. Tsuchiya, T. Kikuno,
   IEICE Trans. Inf. Syst. E92-D (2009), 1570–1573, [doi:10.1587/transinf.E92.D.1570](https://doi.org/10.1587/transinf.E92.D.1570).
 - `every-caterpillar/`: no paper. The natural-language proof is [`every-caterpillar/PROOF.md`](every-caterpillar/PROOF.md), written by AI agents (Claude models) in December 2026; it has not been refereed. The Lean proof is the check. An earlier written argument assumed several other results for the caterpillar bound; this proof is a different one and assumes none. The bound for stars is Lemma 3.1 of D. Fabian, P. Morris, T. Szabó, [arXiv:2311.18786](https://arxiv.org/abs/2311.18786); their Conjecture 8.3, the same bound for all trees, is reported false for `t ≥ 11532` by L. V. H. Le ([Zenodo](https://zenodo.org/records/25184353)), and R. Huang ([Zenodo](https://zenodo.org/records/25319655)) reports trees with maximum running time of order `t²` for all large `t`; neither has been checked here. Related: R. Vasquez, [arXiv:2609.01851](https://arxiv.org/abs/2609.01851), Theorem 9 (double stars from a single copy), and the upper bounds for forests and trees in the same work of Huang.
+- `rainbow-example/`: no paper; the proof was written by AI agents (Claude models) in December 2026 and is not refereed; the Lean proof is the check. The earlier bound $\limsup f(n)/(n\log_2 n)\ge c_0$, from products of $K_{3,3}$, is due to [Keevash, Mubayi, Sudakov and Verstraëte (2007)](https://people.maths.ox.ac.uk/keevash/papers/rainbow-turan-full-version.pdf), Proposition 1.6; see also [Alon, Bucić, Sauermann, Zakharov and Zamir](https://arxiv.org/abs/2309.04460), Observations 9.1 and 9.3.
 
 The Lean code in all folders was written by AI agents (Claude models) under the direction of
 the repository owner.

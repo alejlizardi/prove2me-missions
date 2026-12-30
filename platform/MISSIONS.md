@@ -57,3 +57,9 @@ Theorems: `DijkstraThree_Up_up_small_pot`, `DijkstraThree_Up_up_small_tab`, `Dij
 Definitions: `Def_EveryCaterpillar_Caterpillar`, `Def_EveryCaterpillar_Conj1`, `Def_EveryCaterpillar_S12`. The proofs also use `Def_Cycbp_Basic`, `Def_Cycbp_PathFn`, `Def_FMS1_HProcess`, `Def_FMS1_MaxRunningTime`, `Def_FMS1_RunningTime`, `Thm_FMS1_StepBridge_copyCount_lt_iff` from earlier missions.
 
 Theorems: `EveryCaterpillar_cor_caterpillar`, `EveryCaterpillar_lem_s12`, `EveryCaterpillar_lem_star`, `EveryCaterpillar_thm_main`.
+
+## Lower bound for graphs without rainbow cycles: constant 1/log2(3) (4 theorems)
+
+Definitions: `Def_PerryRainbow_Basic`, `Def_PerryRainbow_Tower`, `Def_RainbowExample_C0`, `Def_RainbowExample_TowerWalk`.
+
+Theorems: `RainbowExample_lem_nowalk`, `RainbowExample_thm_eighteen`, `RainbowExample_thm_main`, `RainbowExample_thm_towers`.
